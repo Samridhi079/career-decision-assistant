@@ -74,3 +74,21 @@ def test_bad_input_is_rejected(client):
     zero = dict.fromkeys(["skills", "pay", "growth", "balance", "culture"], 0)
     assert client.post("/recommend", json={"resume": "", "weights": zero}).status_code == 422
     assert client.post("/recommend", json={"resume": "", "weights": {"pay": 9}}).status_code == 422
+
+
+def test_stats_match_the_generated_data(client):
+    companies, reviews = companies_and_reviews()
+    stats = client.get("/stats").json()
+    assert (stats["companies"], stats["reviews"]) == (len(companies), len(reviews))
+
+
+def test_a_country_includes_all_its_cities(client):
+    results = client.post("/recommend", json={"resume": "", "location": "Germany", "limit": 20}).json()["results"]
+    assert {r["location"] for r in results} <= {"Berlin", "Munich", "Hamburg", "Frankfurt"}
+    assert len({r["location"] for r in results}) > 1
+
+
+def test_every_city_has_companies(client):
+    for cities in client.get("/locations").json().values():
+        for city in cities:
+            assert client.post("/recommend", json={"resume": "", "location": city}).json()["results"]
