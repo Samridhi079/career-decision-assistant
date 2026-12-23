@@ -1,0 +1,25 @@
+text,aspect,sentiment
+"My rent eats half of what I earn here.",pay,0
+"Friends at other firms take home far more than I do.",pay,0
+"The offer letter pleasantly surprised me.",pay,1
+"Every December there is a nice payout.",pay,1
+"Do not join for the money.",pay,0
+"The allowance covers my flat and my commute.",pay,1
+"After three years I still do the same data entry.",growth,0
+"My senior sat with me every week until I understood the system.",growth,1
+"I shipped a feature to production within a month of joining.",growth,1
+"Study groups run every Thursday and anyone can present.",growth,1
+"Everything runs on a framework from 2009.",growth,0
+"It is not a bad place to learn the basics.",growth,1
+"I have not seen my family on a weekday since April.",balance,0
+"The lights go off at six and people really go home.",balance,1
+"My phone rings on Sundays.",balance,0
+"I picked up my child from nursery every day.",balance,1
+"Before each release we sleep very little.",balance,0
+"Nobody raised an eyebrow when I took two weeks off.",balance,1
+"You speak only when the director asks you to.",culture,0
+"Lunch with the CEO is a normal thing here.",culture,1
+"Meetings are in Japanese even when half the room cannot follow.",culture,0
+"When I made a mistake, the team fixed it with me and moved on.",culture,1
+"People gossip and form cliques.",culture,0
+"I never felt like an outsider, even as the only foreigner.",culture,1

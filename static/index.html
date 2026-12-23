@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+  :root { --paper: #fffdf8; --ink: #171614; --soft: #66605a; --line: #e6ded4; --copper: #a5683f; --copper-light: #d9a582;
+    --sand: #ead9ca; --night: #171614; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; font: 400 17px/1.55 Figtree, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  h1, h2, h3, p, ul, ol { margin: 0; } a { color: inherit; }
+  h1 { font-size: clamp(2.7rem, 5.6vw, 4.4rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 600; }
+  h1 em, .accent { font-style: normal; color: var(--copper); }
+  h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+  .soft { color: var(--soft); }
+  .pill { display: inline-block; font: inherit; font-weight: 600; padding: 13px 28px; border-radius: 99px; border: 1.5px solid var(--ink); text-decoration: none; cursor: pointer; background: none; color: var(--ink); }
+  .pill.dark { background: var(--ink); color: var(--paper); } .pill:hover { background: var(--copper); border-color: var(--copper); color: #fff; }
+  :focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; }
+  nav strong { font-size: 1.1rem; letter-spacing: -.01em; } nav div { display: flex; gap: 32px; }
+  nav div a { text-decoration: none; font-weight: 500; font-size: 1rem; } nav div a:hover { color: var(--copper); }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 40px 0 88px; }
+  .hero p.lead { font-size: 1.2rem; color: var(--soft); margin: 24px 0 32px; max-width: 30em; }
+  .shape { position: relative; min-height: 470px; display: flex; align-items: center; padding: 72px 56px 100px 84px; background: var(--sand); border-radius: 58% 42% 36% 64% / 44% 52% 48% 56%; }
+  .shape blockquote { margin: 0; font-size: clamp(1.5rem, 2.5vw, 2.05rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; }
+  .tag { position: absolute; left: -12px; bottom: 34px; background: var(--night); color: var(--paper); border-radius: 18px; padding: 16px 22px; display: flex; gap: 18px; align-items: center; }
+  .tag[hidden] { display: none; }
+  .tag b { font-size: 2.1rem; line-height: 1; font-weight: 600; color: var(--copper-light); } .tag span { display: block; line-height: 1.35; font-size: .95rem; }
+
+  .band { background: var(--night); color: var(--paper); border-radius: 36px 36px 0 0; }
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 56px; }
+  .numbers div { padding: 0 28px; border-left: 1px solid #45403a; } .numbers div:first-child { padding-left: 0; border: 0; }
+  .numbers b { display: block; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; color: var(--copper-light); }
+  .numbers span { color: #c9c1b7; }
+
+  .compare { padding: 88px 0 32px; } .compare > .soft { margin-top: 12px; max-width: 38em; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 40px; }
+  label.big, .big { display: block; font-weight: 600; margin-bottom: 10px; }
+  textarea, select { width: 100%; font: inherit; color: inherit; background: #fff; border: 1.5px solid #8d847a; border-radius: 16px; padding: 14px 16px; }
+  textarea { min-height: 170px; resize: vertical; } select { margin-bottom: 24px; }
+  .moods { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .moods button { font: inherit; font-size: .95rem; padding: 6px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+  .moods button:hover { border-color: var(--ink); } .moods button[aria-pressed=true] { background: var(--sand); border-color: var(--sand); font-weight: 600; }
+  .row { display: grid; grid-template-columns: 150px 1fr 18px; gap: 14px; align-items: center; padding: 7px 0; }
+  .row output { font-weight: 600; text-align: right; } input[type=range] { width: 100%; accent-color: var(--copper); }
+  form .pill { margin-top: 20px; }
+  #error { color: #9c2b1c; font-weight: 600; margin-top: 16px; } #error:empty { display: none; }
+
+  #output { padding: 32px 0 72px; } #output:empty { padding: 0; }
+  article { display: grid; grid-template-columns: 1.15fr 1.3fr 1.5fr; gap: 48px; padding: 40px 0; border-top: 1px solid var(--line); }
+  #output h2 + .soft { margin: 10px 0 32px; }
+  article h3 { font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; font-weight: 600; }
+  article b.score { display: block; font-size: 3.4rem; line-height: 1; letter-spacing: -.04em; font-weight: 600; color: var(--copper); margin: 18px 0 2px; }
+  .meter { display: grid; grid-template-columns: 130px 1fr 28px; gap: 12px; align-items: center; padding: 5px 0; font-size: 1rem; }
+  .meter > :last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .track { height: 8px; border-radius: 4px; background: var(--sand); overflow: hidden; } .fill { height: 100%; background: var(--copper); border-radius: 0 4px 4px 0; }
+  .skills { margin-top: 14px; font-size: 1rem; } .why { margin-bottom: 16px; } .why h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 600; } .why p { color: var(--soft); }
+  .small { font-size: .95rem; }
+  details { border-top: 1px solid var(--line); padding-top: 24px; } summary { cursor: pointer; font-weight: 600; } .scroll { overflow-x: auto; margin-top: 16px; }
+  table { border-collapse: collapse; width: 100%; } th, td { text-align: right; padding: 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th { font-weight: 600; } th:first-child, td:first-child { text-align: left; padding-left: 0; }
+
+  .how { background: #f6eee5; padding: 88px 0; } .how .wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; }
+  .how ol { padding: 0; list-style: none; } .how li { padding: 0 0 24px; margin-bottom: 24px; border-bottom: 1px solid #dfcfbf; } .how li:last-child { border: 0; margin: 0; padding: 0; }
+  .how h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: 4px; }
+  .limits { padding-block: 88px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; } .limits p + p { margin-top: 16px; }
+  footer { background: var(--night); color: #c9c1b7; padding: 32px 0; font-size: .95rem; }
+
+  @media (max-width: 960px) { article { grid-template-columns: 1fr 1fr; } article > :last-child { grid-column: 1 / -1; } .hero { gap: 40px; } }
+  @media (max-width: 760px) {
+    .wrap { padding-inline: 20px; } .numbers { padding-block: 40px; } nav div { gap: 18px; } nav div a { font-size: .95rem; } nav div a:first-child { display: none; }
+    .hero, form, .how .wrap, .limits, article { grid-template-columns: 1fr; gap: 32px; } .hero { padding: 24px 0 56px; }
+    .shape { min-height: 400px; padding: 56px 32px 110px 48px; } .tag { left: 0; bottom: 16px; }
+    .numbers { grid-template-columns: 1fr 1fr; gap: 32px 0; } .numbers div:nth-child(3) { padding-left: 0; border: 0; } .numbers div { padding: 0 20px; }
+    .compare, .how, .limits { padding-top: 56px; } .how, .limits { padding-bottom: 56px; } .row { grid-template-columns: 138px 1fr 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><strong>Career Assistant</strong><div><a href="#compare">Compare</a><a href="#how">How it works</a><a href="#limits">Limits</a></div></nav>
+  <section class="hero">
+    <div>
+      <h1>Choose a company <em>you’ll want to stay at</em></h1>
+      <p class="lead">Tell it what you can do and what you care about. It reads the employee reviews and shows you where you’d fit, and what might bother you.</p>
+      <a class="pill dark" href="#compare">Compare companies</a>
+    </div>
+    <div class="shape">
+      <blockquote id="heroQuote">What do people who work there really say?</blockquote>
+      <div class="tag" id="heroTag" hidden><b id="heroScore"></b><span id="heroName"></span></div>
+    </div>
+  </section>
+</div>
+<section class="band"><div class="wrap numbers">
+  <div><b id="n-companies">–</b><span>fictional companies</span></div>
+  <div><b id="n-locations">–</b><span>locations</span></div>
+  <div><b id="n-reviews">–</b><span>synthetic reviews</span></div>
+  <div><b id="n-sentences">–</b><span>sentences labelled</span></div>
+</div></section>
+<main class="wrap">
+  <section class="compare" id="compare">
+    <h2>What are you looking for?</h2>
+    <p class="soft">This is a demo, so the companies and reviews are made up. The way they’re compared is real.</p>
+    <form id="form">
+      <div>
+        <label class="big" for="resume">Your resume or skills</label>
+        <textarea id="resume">Built a text classifier in Python with scikit-learn and Pandas. Comfortable with SQL and Docker.</textarea>
+        <label class="big" for="location" style="margin-top:20px">Where</label>
+        <select id="location"><option value="">Anywhere</option></select>
+      </div>
+      <div>
+        <div class="big">What matters most, from 0 to 5</div>
+        <div class="moods" id="moods"></div>
+        <div id="sliders"></div>
+        <button class="pill dark go">Show my matches</button>
+        <p id="error" role="alert"></p>
+      </div>
+    </form>
+  </section>
+  <section id="output" aria-live="polite"></section>
+</main>
+<section class="how" id="how"><div class="wrap">
+  <h2>How it decides</h2>
+  <ol>
+    <li><h3>It reads the reviews</h3><p class="soft">A model labels every sentence: is it about pay, growth, work-life balance or culture, and is it good or bad?</p></li>
+    <li><h3>It scores each company</h3><p class="soft">More good sentences mean a higher score. One glowing review isn’t enough to get full marks.</p></li>
+    <li><h3>It ranks them for you</h3><p class="soft">Your sliders decide how much each score counts, so two people can get different answers from the same reviews.</p></li>
+  </ol>
+</div></section>
+<section class="wrap limits" id="limits">
+  <h2>What it still gets wrong</h2>
+  <div>
+    <p>When all 480 companies were checked, 84 of the 1,697 quotes shown were under the wrong heading. You may spot a compliment listed as a concern.</p>
+    <p>It also struggles to tell good from bad when a review is worded in a way it hasn’t seen. Real, hand-labelled reviews are the next step.</p>
+  </div>
+</section>
+<footer><div class="wrap">A student project. Company names are invented, and any match with a real one is a coincidence.</div></footer>
+<script>
+const LABELS = { skills: "Skill match", pay: "Pay", growth: "Growth", balance: "Work-life balance", culture: "Culture" };
+const KEYS = Object.keys(LABELS);
+const $ = id => document.getElementById(id);
+// Text always goes in through textContent, so a review can never inject HTML.
+const el = (tag, text, ...kids) => { const e = document.createElement(tag); if (text != null) e.textContent = text; e.append(...kids); return e; };
+const cls = (e, name) => { e.className = name; return e; };
+const pct = x => Math.round(x * 100);
+
+async function recommend(body) {
+  const res = await fetch("/recommend", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Please check your input.");
+  return data;
+}
+
+// Priority sliders and the shortcut buttons that fill them in
+const MOODS = { "Balanced": [3, 3, 3, 3, 3], "I want to learn": [3, 1, 5, 1, 2], "I need good pay": [3, 5, 2, 1, 1], "I want my evenings": [2, 2, 1, 5, 3] };
+const markMood = () => { for (const b of $("moods").children) b.ariaPressed = String(KEYS.every((k, i) => +$(k).value === MOODS[b.textContent][i])); };
+for (const key of KEYS) {
+  const input = Object.assign(el("input"), { type: "range", id: key, min: 0, max: 5, value: 3 });
+  const out = el("output", "3");
+  input.oninput = () => { out.textContent = input.value; markMood(); };
+  $("sliders").append(cls(el("div", null, Object.assign(el("label", LABELS[key]), { htmlFor: key }), input, out), "row"));
+}
+for (const [name, values] of Object.entries(MOODS)) {
+  const b = Object.assign(el("button", name), { type: "button" });
+  b.onclick = () => KEYS.forEach((k, i) => { $(k).value = values[i]; $(k).oninput(); });
+  $("moods").append(b);
+}
+markMood();
+
+// Cities are grouped by country, and a whole country can be chosen too
+fetch("/locations").then(r => r.json()).then(countries => {
+  for (const [country, cities] of Object.entries(countries)) {
+    const group = Object.assign(el("optgroup"), { label: country });
+    if (cities.length > 1) group.append(Object.assign(el("option", "All of " + country), { value: country }));
+    group.append(...cities.map(city => el("option", city)));
+    $("location").append(group);
+  }
+});
+fetch("/stats").then(r => r.json()).then(s => Object.entries(s).forEach(([k, v]) => { $("n-" + k).textContent = v.toLocaleString("en"); }));
+// The quote at the top is a real result from this app, not fixed text.
+recommend({ resume: $("resume").value, location: "Tokyo", limit: 1 }).then(({ results: [r] }) => {
+  if (!r?.reason?.quotes.length) return;
+  $("heroQuote").textContent = `“${r.reason.quotes[0]}”`;
+  $("heroScore").textContent = pct(r.match);
+    $("heroName").append("Example match", el("br"), el("strong", r.name), el("br"), `${r.role}, ${r.location}`);
+  $("heroTag").hidden = false;
+}).catch(() => {});
+
+function meter(label, score) {
+  const fill = cls(el("div"), "fill"); fill.style.width = pct(score) + "%";
+  return cls(el("div", null, el("span", label), cls(el("div", null, fill), "track"), el("span", String(pct(score)))), "meter");
+}
+function why(title, part) {
+  return cls(el("div", null, el("h4", `${title}: ${LABELS[part.aspect].toLowerCase()}`), ...part.quotes.map(q => el("p", `“${q}”`))), "why");
+}
+function match(r) {
+  const about = el("div", null, el("h3", r.name), cls(el("p", `${r.role}, ${r.location}`), "soft"), cls(el("b", String(pct(r.match))), "score"), cls(el("p", "out of 100 for you"), "soft small"));
+  const scores = el("div", null, ...KEYS.map(k => meter(LABELS[k], r.scores[k])));
+  if (r.matched_skills.length) scores.append(cls(el("p", "You have " + r.matched_skills.join(", ") + "."), "skills"));
+  if (r.missing_skills.length) scores.append(cls(el("p", "You’d need " + r.missing_skills.join(", ") + "."), "soft"));
+  const reasons = el("div");
+  if (r.reason) reasons.append(why("What people like", r.reason));
+  if (r.concern) reasons.append(why("What to watch out for", r.concern));
+  if (r.low_evidence.length) reasons.append(cls(el("p", "Based on only a few mentions of " + r.low_evidence.map(k => LABELS[k].toLowerCase()).join(", ") + "."), "soft small"));
+  return el("article", null, about, scores, reasons);
+}
+function show({ skills_found, results }) {
+  const out = $("output");
+  out.replaceChildren(el("h2", results.length ? "Where you’d fit best" : "No companies in this location"));
+  if (!results.length) return;
+  out.append(cls(el("p", skills_found.length ? "Skills it found in your text: " + skills_found.join(", ") + "." : "It didn’t find any skills it knows in your text."), "soft"));
+  out.append(...results.map(match));
+  const head = el("tr", null, ...["Company", "Overall", ...Object.values(LABELS)].map(t => el("th", t)));
+  const rows = results.map(r => el("tr", null, el("td", r.name), el("td", String(pct(r.match))), ...KEYS.map(k => el("td", String(pct(r.scores[k]))))));
+  out.append(el("details", null, el("summary", "See all scores in one table"), cls(el("div", null, el("table", null, el("thead", null, head), el("tbody", null, ...rows))), "scroll")));
+}
+$("form").onsubmit = async e => {
+  e.preventDefault(); $("error").textContent = "";
+  const weights = Object.fromEntries(KEYS.map(k => [k, +$(k).value]));
+  try {
+    show(await recommend({ resume: $("resume").value, weights, location: $("location").value || null }));
+    $("output").scrollIntoView();
+  } catch (err) { $("output").replaceChildren(); $("error").textContent = err.message; }
+};
+</script>
+</body>
+</html>
